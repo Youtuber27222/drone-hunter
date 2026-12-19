@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Robot Hunter AR</title>
-<meta name="claude:search" content="Robot Hunter AR is a first-person shooter for phones, played in landscape, that turns the live camera view of your real surroundings into the battlefield. Animated robots teleport onto your floor and march toward you, punching when they reach you, while gunners shoot from range and a giant Titan boss arrives every fifth wave. You turn, aim the crosshair and tap to fire, with headshots, a radar, an EMP blast and a simulated dusk-rooftop mode with drag to aim. Similar to AR arcade and robot invasion shooters.">
+<meta name="claude:search" content="Robot Hunter AR is a first-person shooter for phones, played in landscape, that turns the live camera view of your real surroundings into the battlefield. Animated robots teleport onto your floor and march toward you, punching when they reach you, while gunners shoot from range and a giant Titan boss arrives every fifth wave. You turn, aim the crosshair and hold the fire button to shoot a realistic assault rifle with a red dot sight, with headshots, a radar, an EMP blast and a simulated dusk-rooftop mode with drag to aim. Similar to AR arcade and robot invasion shooters.">
 <meta name="theme-color" content="#0b0e12">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -84,7 +84,7 @@ button:focus-visible{outline:2px solid var(--cool);outline-offset:3px}
   <ol>
     <li><b>Turn your phone sideways</b> and hold it up like you're filming. The camera shows your real surroundings.</li>
     <li><b>Scan the area</b> by turning slowly in a full circle. Robots teleport in near bright openings like windows, doors and sky.</li>
-    <li><b>Aim with the crosshair</b> by moving your phone. Tap or hold anywhere to fire. Headshots do double damage.</li>
+    <li><b>Aim with the crosshair</b> by moving your phone. Hold a FIRE button, or tap anywhere, to shoot. Tap AIM to look down the red dot sight and zoom in. Headshots do double damage.</li>
     <li><b>Stop them before they reach you.</b> Robots punch up close, Gunners shoot red bolts you can shoot down, and a giant Titan arrives every fifth wave.</li>
     <li><b>Watch the radar and edge arrows.</b> Robots come from behind too.</li>
     <li><b>EMP</b> charges as you score. Tap it to freeze and damage every robot nearby.</li>
@@ -170,16 +170,22 @@ button:focus-visible{outline:2px solid var(--cool);outline-offset:3px}
 .hp i{display:block;height:8px;border-radius:4px;background:rgba(0,0,0,.45);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);margin-top:3px}
 #hpFill{display:block;height:100%;width:100%;background:#fff;transform-origin:left;transition:transform .2s}
 .hp.low #hpFill{background:var(--hot)}
-.br2{position:absolute;right:calc(12px + var(--r));bottom:calc(12px + var(--b))}
-#ammoBtn{display:block;text-align:right;padding:6px 4px;min-width:88px}
+#ammoBox{position:absolute;right:calc(196px + var(--r));bottom:calc(16px + var(--b));text-align:right;min-width:84px}
 #ammo{font-size:38px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
-#ammoBtn small{font-size:15px;color:var(--dim)}
+#ammoBox small{font-size:16px;color:var(--dim);margin-left:4px}
 #ammoHint{display:block;font-style:normal;font-size:13px;color:var(--dim);min-height:18px}
 #reload{display:block;height:3px;margin-top:3px;background:rgba(255,255,255,.18);border-radius:2px;overflow:hidden}
 #reloadFill{display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
 #radar{position:absolute;left:50%;bottom:calc(12px + var(--b));width:100px;height:100px;margin-left:-50px}
-#fire{position:absolute;right:calc(18px + var(--r));bottom:calc(128px + var(--b));width:84px;height:84px;border-radius:50%;background:rgba(255,74,28,.8);font-weight:700;box-shadow:0 0 0 6px rgba(255,74,28,.22)}
-#fire.on{transform:scale(.94);background:var(--hot)}
+.ctl{position:absolute;border-radius:50%;display:grid;place-items:center;background:rgba(12,16,21,.42);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);touch-action:none}
+.ctl svg{width:44%;height:44%;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fire{background:rgba(255,74,28,.38);box-shadow:inset 0 0 0 3px rgba(255,255,255,.75)}
+.fire.on{background:rgba(255,74,28,.78);transform:scale(.94)}
+#fire{right:calc(22px + var(--r));bottom:calc(26px + var(--b));width:96px;height:96px}
+#fireL{left:calc(24px + var(--l));bottom:calc(128px + var(--b));width:78px;height:78px}
+#adsBtn{right:calc(40px + var(--r));bottom:calc(136px + var(--b));width:62px;height:62px}
+#adsBtn[aria-pressed=true]{background:rgba(255,255,255,.32)}
+#ammoBtn{right:calc(130px + var(--r));bottom:calc(30px + var(--b));width:54px;height:54px}
 #marks{position:absolute;inset:0;overflow:hidden}
 .arrow{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;color:var(--hot)}
 .arrow svg{width:100%;height:100%;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}
@@ -213,9 +219,12 @@ button:focus-visible{outline:2px solid var(--cool);outline-offset:3px}
     <button id="emp" aria-label="EMP blast"><span>EMP</span></button>
     <div class="hp" id="hpBox"><small><span>Shield</span><b id="hpNum">100</b></small><i><b id="hpFill"></b></i></div>
   </div>
-  <div class="br2"><button id="ammoBtn" aria-label="Reload"><span id="ammo">30</span><small>/30</small><em id="ammoHint"></em><i id="reload"><b id="reloadFill"></b></i></button></div>
+  <div id="ammoBox"><span id="ammo">45</span><small>/ ∞</small><em id="ammoHint"></em><i id="reload"><b id="reloadFill"></b></i></div>
   <canvas id="radar" width="200" height="200"></canvas>
-  <button id="fire" hidden aria-label="Fire">Fire</button>
+  <button id="ammoBtn" class="ctl" aria-label="Reload"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button>
+  <button id="adsBtn" class="ctl" aria-label="Aim down sights" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.5" fill="#fff" stroke="none"/></svg></button>
+  <button id="fire" class="ctl fire" aria-label="Fire"><svg viewBox="0 0 24 24"><path d="M9 21V10l3-6 3 6v11z"/><path d="M9 16h6"/></svg></button>
+  <button id="fireL" class="ctl fire" aria-label="Fire"><svg viewBox="0 0 24 24"><path d="M9 21V10l3-6 3 6v11z"/><path d="M9 16h6"/></svg></button>
 </div>
 </div>
 
@@ -293,7 +302,7 @@ const E = {};
 ['title','startBtn','howBtn','soundBtn','bestNum','envNote','modeTag','how','howClose','loading','scan','scanSegs','needle','scanMsg','scanCount','skipBtn',
  'hud','shakeBox','score','combo','waveNum','leftNum','pauseBtn','boss','bossFill','reticle','tk','range','banner','bannerT','bannerS','dmg','marks','emp',
  'hpBox','hpNum','hpFill','ammoBtn','ammo','ammoHint','reloadFill','radar','fire','pause','resumeBtn','recenterBtn','fov','fovVal','fovSet','heightSet',
- 'hStand','hSit','sOn','sOff','quitBtn','over','overTitle','overScore','overBest','overStats','againBtn','menuBtn','toast','cam','rotate','spaceIn','spaceOut'].forEach((id) => { E[id] = $(id); });
+ 'hStand','hSit','sOn','sOff','quitBtn','over','overTitle','overScore','overBest','overStats','againBtn','menuBtn','toast','cam','rotate','spaceIn','spaceOut','fireL','adsBtn','ammoBox'].forEach((id) => { E[id] = $(id); });
 
 const QS = location.search;
 const DEBUG = /[?&]debug\b/.test(QS);
@@ -632,7 +641,7 @@ const envTex = new T.CanvasTexture(envCanvas); envTex.mapping = T.Equirectangula
 let envRT = null;
 function refreshEnv() {
   envTex.needsUpdate = true;
-  try { const rt = pmrem.fromEquirectangular(envTex, envRT); envRT = rt; scene.environment = rt.texture; } catch (e) { /* keep previous */ }
+  try { const rt = pmrem.fromEquirectangular(envTex, envRT); envRT = rt; scene.environment = rt.texture; gunScene.environment = rt.texture; } catch (e) { /* keep previous */ }
 }
 const css = (c) => `rgb(${(clamp(c[0], 0, 1) * 255) | 0},${(clamp(c[1], 0, 1) * 255) | 0},${(clamp(c[2], 0, 1) * 255) | 0})`;
 function fillEnvGradient(top, bot) {
@@ -699,13 +708,13 @@ const ground = new T.Mesh(groundGeo, new T.MeshStandardMaterial({ map: makeRoofT
 ground.renderOrder = -10; scene.add(ground);
 
 /* ================= Robot model: "RobotExpressive" by Tomás Laulhé (Quaternius), CC0 ================= */
-const ROBOT_H = 4.77; // model height in its own units
+const ROBOT_H = 3.58; // droid height in model units, top of the helmet
 const TYPES = {
-  walker: { h: 1.75, hp: 4, speed: 1.15, gait: 'Walking', melee: 10, pts: 100, main: 0xf2a33a, grey: 0x8d8c80, eyes: [1, 0.3, 0.12], hum: 95, boom: 1.0 },
-  runner: { h: 1.6, hp: 2, speed: 3.3, gait: 'Running', melee: 8, pts: 150, main: 0xff4a1c, grey: 0x5f5e57, eyes: [1, 0.85, 0.3], hum: 125, boom: 0.9 },
-  gunner: { h: 1.8, hp: 5, speed: 1.1, gait: 'Walking', range: [7, 11], pts: 200, main: 0x4a5b70, grey: 0x9aa3ad, eyes: [1, 0.15, 0.1], hum: 85, boom: 1.0 },
-  brute: { h: 2.8, hp: 16, speed: 0.95, gait: 'Walking', melee: 26, pts: 500, main: 0x2c2c31, grey: 0xc9a227, eyes: [1, 0.2, 0.08], hum: 60, boom: 1.6 },
-  titan: { h: 5.6, hp: 150, speed: 0.75, gait: 'Walking', range: [9, 11], pts: 3000, main: 0x7a1d1d, grey: 0x3a3a40, eyes: [1, 0.1, 0.05], hum: 42, boom: 3.0 }
+  walker: { h: 1.85, hp: 4, speed: 1.15, gait: 'Walking', melee: 10, pts: 100, kit: 'std', main: 0x5b6169, grey: 0x1c1e22, glow: 0xff2a14, eyes: [1, 0.18, 0.1], hum: 95, boom: 1.0 },
+  runner: { h: 1.75, hp: 2, speed: 3.3, gait: 'Running', melee: 8, pts: 150, kit: 'light', main: 0x7a2b24, grey: 0x1b1b1e, glow: 0xff8a1a, eyes: [1, 0.6, 0.15], hum: 125, boom: 0.9 },
+  gunner: { h: 1.9, hp: 5, speed: 1.1, gait: 'Walking', range: [7, 11], pts: 200, kit: 'gunner', main: 0x36485f, grey: 0x1a1d23, glow: 0xff2a14, eyes: [1, 0.15, 0.1], hum: 85, boom: 1.0 },
+  brute: { h: 2.6, hp: 16, speed: 0.95, gait: 'Walking', melee: 26, pts: 500, kit: 'heavy', main: 0x4f5439, grey: 0x1e2019, glow: 0xff3b14, eyes: [1, 0.2, 0.08], hum: 60, boom: 1.6 },
+  titan: { h: 5.6, hp: 150, speed: 0.75, gait: 'Walking', range: [9, 11], pts: 3000, kit: 'titan', main: 0x3c4046, grey: 0x141518, glow: 0xff1a0a, eyes: [1, 0.08, 0.05], hum: 42, boom: 3.0 }
 };
 let robotTpl = null;
 function loadRobotModel() {
@@ -720,59 +729,328 @@ function prepRobot(g) {
   const s = g.scene; s.updateMatrixWorld(true);
   const bones = {}; s.traverse((o) => { if (o.isBone) bones[o.name] = o; });
   // Hit zones and eyes, stored in bone space so they follow every animation.
-  const local = (b, x, y, z) => b.worldToLocal(new V3(x, y, z));
+  const local = (b, x, y, z) => bones[b].worldToLocal(new V3(x, y, z));
   robotTpl = {
-    scene: s, clips: {},
-    head: local(bones.Head_1, 0, 3.72, 0.05), body: local(bones.Abdomen, 0, 1.45, 0),
-    eyeL: local(bones.Head_1, 0.5, 3.75, 1.7), eyeR: local(bones.Head_1, -0.5, 3.75, 1.7)
+    clips: {}, kits: {},
+    head: local('Head_1', 0, 3.226, 0.045), headR: 0.38,
+    body: local('Abdomen', 0, 2.02, -0.06), bodyRx: 0.72, bodyRy: 0.82,
+    eyeL: local('Head_1', 0.112, 3.282, 0.38), eyeR: local('Head_1', -0.112, 3.282, 0.38)
   };
-  for (const a of g.animations) robotTpl.clips[a.name] = a;
+  // The droid keeps the skeleton and its animations; tracks for the original face meshes go.
+  for (const a of g.animations) { a.tracks = a.tracks.filter((t) => bones[t.name.split('.')[0]]); robotTpl.clips[a.name] = a; }
+  for (const kit of ['light', 'std', 'gunner', 'heavy', 'titan']) robotTpl.kits[kit] = buildDroid(g.scene, kit);
+}
+
+/* ---- Combat droid: rigid armour parts, each fixed to one bone, merged into one skinned mesh per material ---- */
+const FORE = 0.62; // the source model has cartoon-long forearms: shortened at runtime by scaling the forearm bones
+function rbox(w, h, d, r = 0.04, sg = 1) {
+  const n = sg * 2 + 1, g = new T.BoxGeometry(1, 1, 1, n, n, n);
+  r = Math.min(r, w / 2, h / 2, d / 2);
+  const p = g.attributes.position.array, nr = g.attributes.normal.array, hs = 0.5 / n, bx = w / 2 - r, by = h / 2 - r, bz = d / 2 - r, v = new V3();
+  for (let i = 0; i < p.length; i += 3) {
+    const x = Math.sign(p[i]), y = Math.sign(p[i + 1]), z = Math.sign(p[i + 2]);
+    v.set(p[i] - x * hs, p[i + 1] - y * hs, p[i + 2] - z * hs).normalize();
+    p[i] = bx * x + v.x * r; p[i + 1] = by * y + v.y * r; p[i + 2] = bz * z + v.z * r;
+    nr[i] = v.x; nr[i + 1] = v.y; nr[i + 2] = v.z;
+  }
+  return g;
+}
+// A frame at a, with +Y pointing at b and +Z as close to ref as it can be.
+function frameM(a, b, ref) {
+  const y = new V3().subVectors(b, a).normalize(), z = ref.clone().addScaledVector(y, -ref.dot(y)).normalize(), x = new V3().crossVectors(y, z);
+  return new T.Matrix4().makeBasis(x, y, z).setPosition(a);
+}
+function droidParts(B, kit) {
+  const P = [], heavy = kit === 'heavy' || kit === 'titan', light = kit === 'light';
+  const add = (geo, m, mat, bone) => P.push([geo, m, mat, bone]);
+  const inF = (F, x, y, z, rx = 0, ry = 0, rz = 0, sx = 1, sy = sx, sz = sx) => F.clone().multiply(M(x, y, z, rx, ry, rz, sx, sy, sz));
+  const cyl = (r1, r2, h, n = 12) => new T.CylinderGeometry(r1, r2, h, n);
+  const sph = (n = 14, m = 10) => new T.SphereGeometry(1, n, m);
+  const up = new V3(0, 1, 0), fwd = new V3(0, 0, 1), PI = Math.PI;
+  // pelvis
+  add(rbox(1.02, 0.3, 0.5, 0.08, 2), M(0, 1.4, -0.05), 'Grey', 'Hips');
+  add(rbox(0.96, 0.1, 0.55, 0.04), M(0, 1.57, -0.05), 'Main', 'Hips');
+  add(rbox(0.46, 0.27, 0.12, 0.05), M(0, 1.33, 0.22, -0.2, 0, 0), 'Main', 'Hips');
+  add(rbox(0.5, 0.24, 0.1, 0.04), M(0, 1.36, -0.32, 0.15, 0, 0), 'Main', 'Hips');
+  // waist
+  add(cyl(0.22, 0.27, 0.5, 14), M(0, 1.76, -0.06), 'Grey', 'Abdomen');
+  add(rbox(0.4, 0.15, 0.14, 0.05), M(0, 1.69, 0.17), 'Main', 'Abdomen');
+  add(rbox(0.36, 0.14, 0.13, 0.05), M(0, 1.85, 0.16), 'Main', 'Abdomen');
+  // chest: a bevelled hexagonal block with two angled plates
+  const sh = new T.Shape(); [[-0.4, 1.95], [0.4, 1.95], [0.6, 2.42], [0.52, 2.73], [-0.52, 2.73], [-0.6, 2.42]].forEach(([x, y], i) => (i ? sh.lineTo(x, y) : sh.moveTo(x, y))); sh.closePath();
+  const chest = new T.ExtrudeGeometry(sh, { depth: 0.54, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.05, bevelSegments: 2, curveSegments: 1 });
+  chest.translate(0, 0, -0.4); chest.deleteAttribute('uv');
+  add(chest, new T.Matrix4(), 'Main', 'Torso_1');
+  for (const sx of [1, -1]) add(rbox(0.42, 0.35, 0.08, 0.035), M(0.22 * sx, 2.45, 0.25, -0.12, 0.28 * sx, 0), 'Main', 'Torso_1');
+  add(cyl(0.1, 0.1, 0.05, 6), M(0, 2.15, 0.215, PI / 2, 0, 0), 'Black', 'Torso_1');
+  add(cyl(0.065, 0.065, 0.05, 6), M(0, 2.15, 0.235, PI / 2, 0, 0), 'Glow', 'Torso_1');
+  add(cyl(0.22, 0.25, 0.1, 14), M(0, 2.77, -0.08), 'Grey', 'Torso_1');
+  if (!light) {
+    add(rbox(heavy ? 0.86 : 0.74, heavy ? 0.7 : 0.62, heavy ? 0.32 : 0.26, 0.06, 2), M(0, 2.36, heavy ? -0.59 : -0.56), 'Grey', 'Torso_1');
+    for (const sx of [1, -1]) add(rbox(0.08, 0.36, 0.03, 0.012), M(0.17 * sx, 2.36, heavy ? -0.758 : -0.705), 'Glow', 'Torso_1');
+    if (heavy) for (const sx of [1, -1]) add(cyl(0.065, 0.075, 0.42, 10), M(0.28 * sx, 2.86, -0.62), 'Chrome', 'Torso_1');
+  }
+  if (heavy) add(rbox(0.7, 0.3, 0.08, 0.04), M(0, 2.6, 0.27, -0.25, 0, 0), 'Main', 'Torso_1');
+  // neck
+  add(cyl(0.1, 0.12, 0.36, 12), M(0, 2.82, -0.02), 'Grey', 'Neck');
+  for (const sx of [1, -1]) add(cyl(0.022, 0.022, 0.3, 6), M(0.1 * sx, 2.82, 0.07, 0, 0, -0.08 * sx), 'Chrome', 'Neck');
+  // head: helmet, face plate and a visor with a glowing slit (built at 1x, then scaled up about the top of the neck)
+  const h0 = P.length, HS = new T.Matrix4().makeTranslation(0, 2.98, 0).multiply(new T.Matrix4().makeScale(1.12, 1.12, 1.12)).multiply(new T.Matrix4().makeTranslation(0, -2.98, 0));
+  add(sph(16, 12), M(0, 3.25, -0.03, 0, 0, 0, 0.25, 0.26, 0.3), 'Main', 'Head_1');
+  add(rbox(0.4, 0.3, 0.16, 0.06, 2), M(0, 3.15, 0.19, 0.12, 0, 0), 'Main', 'Head_1');
+  add(rbox(0.3, 0.1, 0.16, 0.04), M(0, 3.02, 0.15), 'Grey', 'Head_1');
+  add(rbox(0.43, 0.11, 0.1, 0.035), M(0, 3.25, 0.28), 'Black', 'Head_1');
+  add(rbox(0.34, 0.026, 0.02, 0.01), M(0, 3.25, 0.333), 'Glow', 'Head_1');
+  for (const sx of [1, -1]) add(cyl(0.08, 0.08, 0.08, 12), M(0.265 * sx, 3.21, -0.03, 0, 0, PI / 2), 'Grey', 'Head_1');
+  add(rbox(0.07, 0.09, 0.42, 0.03), M(0, 3.5, -0.06), 'Grey', 'Head_1');
+  add(cyl(0.012, 0.012, 0.32, 5), M(0.16, 3.5, -0.2, -0.3, 0, -0.15), 'Grey', 'Head_1');
+  for (let k = h0; k < P.length; k++) P[k][1] = HS.clone().multiply(P[k][1]);
+  // shoulders
+  for (const [sx, sd] of [[1, 'L'], [-1, 'R']]) {
+    if (light) add(rbox(0.26, 0.14, 0.3, 0.05), M(0.7 * sx, 2.47, -0.03, 0, 0, -0.3 * sx), 'Main', 'Shoulder' + sd);
+    else {
+      const k = heavy ? 1.3 : 1;
+      add(rbox(0.38 * k, 0.2 * k, 0.44 * k, 0.08, 2), M((0.72 + 0.06 * (k - 1)) * sx, 2.5 + 0.05 * (k - 1), -0.04, 0, 0, -0.35 * sx), 'Main', 'Shoulder' + sd);
+      add(rbox(0.3 * k, 0.1, 0.38 * k, 0.04), M((0.82 + 0.1 * (k - 1)) * sx, 2.36, -0.04, 0, 0, -0.65 * sx), 'Main', 'Shoulder' + sd);
+    }
+    if (kit === 'titan') {
+      add(rbox(0.42, 0.3, 0.48, 0.05), M(0.62 * sx, 2.92, -0.08), 'Grey', 'Shoulder' + sd);
+      for (const [ox, oy] of [[-0.1, -0.07], [0.1, -0.07], [-0.1, 0.07], [0.1, 0.07]]) add(cyl(0.055, 0.055, 0.04, 10), M(0.62 * sx + ox, 2.92 + oy, 0.165, PI / 2, 0, 0), 'Black', 'Shoulder' + sd);
+      add(rbox(0.3, 0.03, 0.02, 0.01), M(0.62 * sx, 3.08, 0.165), 'Glow', 'Shoulder' + sd);
+    }
+  }
+  for (const sd of ['L', 'R']) {
+    // upper arm
+    const A = B['UpperArm' + sd], E = B['LowerArm' + sd], L1 = A.distanceTo(E), F1 = frameM(A, E, fwd);
+    add(sph(), M(A.x, A.y, A.z, 0, 0, 0, 0.15), 'Grey', 'UpperArm' + sd);
+    add(cyl(0.09, 0.09, L1), inF(F1, 0, L1 / 2, 0), 'Grey', 'UpperArm' + sd);
+    add(heavy ? rbox(0.28, 0.44, 0.3, 0.07) : rbox(0.22, 0.4, 0.24, 0.06), inF(F1, 0, 0.3, 0.01), 'Main', 'UpperArm' + sd);
+    add(cyl(0.02, 0.02, 0.36, 6), inF(F1, 0, 0.34, -0.14), 'Chrome', 'UpperArm' + sd);
+    // forearm and hand, laid out as they look once the forearm is shortened
+    const sc = (b) => E.clone().lerp(B[b + sd], FORE);
+    const Pm = sc('Palm2'), L2 = E.distanceTo(Pm), F2 = frameM(E, Pm, up);
+    add(cyl(0.1, 0.1, 0.22, 12), inF(F2, 0, 0, 0, 0, 0, PI / 2), 'Grey', 'LowerArm' + sd);
+    add(cyl(0.08, 0.08, L2), inF(F2, 0, L2 / 2, 0), 'Grey', 'LowerArm' + sd);
+    add(heavy ? rbox(0.3, 0.56, 0.32, 0.07) : rbox(0.23, 0.5, 0.25, 0.06), inF(F2, 0, 0.36, 0), 'Main', 'LowerArm' + sd);
+    add(cyl(0.085, 0.085, 0.06, 10), inF(F2, 0, L2 - 0.04, 0), 'Grey', 'LowerArm' + sd);
+    if (!light) add(rbox(0.03, 0.26, 0.02, 0.01), inF(F2, 0, 0.36, heavy ? 0.165 : 0.13), 'Glow', 'LowerArm' + sd);
+    if (kit === 'gunner' && sd === 'R') {
+      add(rbox(0.2, 0.36, 0.2, 0.05), inF(F2, 0, 0.46, 0.21), 'Grey', 'LowerArmR');
+      add(cyl(0.05, 0.05, 0.62, 12), inF(F2, 0, 0.78, 0.23), 'Grey', 'LowerArmR');
+      add(cyl(0.065, 0.065, 0.1, 8), inF(F2, 0, 1.08, 0.23), 'Black', 'LowerArmR');
+      add(cyl(0.057, 0.057, 0.05, 12), inF(F2, 0, 0.64, 0.23), 'Glow', 'LowerArmR');
+    }
+    const I1 = sc('Index'), R1 = sc('Ring1'), M1 = sc('Middle1');
+    const hy = new V3().subVectors(M1, Pm).normalize(), hx = new V3().subVectors(I1, R1); hx.addScaledVector(hy, -hx.dot(hy)).normalize();
+    const hz = new V3().crossVectors(hx, hy), HF = new T.Matrix4().makeBasis(hx, hy, hz).setPosition(Pm);
+    add(rbox(I1.distanceTo(R1) + 0.07, Pm.distanceTo(M1) + 0.06, 0.09, 0.03), inF(HF, 0, Pm.distanceTo(M1) / 2, 0), 'Grey', 'Palm2' + sd);
+    for (const [b1, b2, w] of [['Index', 'Index2', 0.06], ['Middle1', 'Middle2', 0.06], ['Ring1', 'Ring2', 0.055], ['Thumb', 'Thumb2', 0.065]]) {
+      const a = sc(b1), b = sc(b2), tip = b.clone().addScaledVector(new V3().subVectors(b, a), 0.85);
+      for (const [p, q, bone] of [[a, b, b1], [b, tip, b2]]) add(rbox(w, p.distanceTo(q) + 0.02, w, 0.018), inF(frameM(p, q, hz), 0, p.distanceTo(q) / 2, 0), bone === b2 ? 'Grey' : 'Main', bone + sd);
+    }
+    // leg
+    const H = B['UpperLeg' + sd], K = B['LowerLeg' + sd], Ft = B['Foot' + sd], L3 = H.distanceTo(K), F3 = frameM(H, K, fwd), F4 = frameM(K, Ft, fwd);
+    add(sph(), M(H.x, H.y, H.z, 0, 0, 0, 0.16), 'Grey', 'UpperLeg' + sd);
+    add(cyl(0.11, 0.11, L3), inF(F3, 0, L3 / 2, 0), 'Grey', 'UpperLeg' + sd);
+    add(heavy ? rbox(0.36, 0.48, 0.38, 0.08) : rbox(0.3, 0.44, 0.32, 0.07), inF(F3, 0, 0.27, 0.02), 'Main', 'UpperLeg' + sd);
+    add(cyl(0.024, 0.024, 0.4, 6), inF(F3, 0, 0.32, -0.17), 'Chrome', 'UpperLeg' + sd);
+    add(cyl(0.11, 0.11, 0.24, 12), inF(F4, 0, 0, 0, 0, 0, PI / 2), 'Grey', 'LowerLeg' + sd);
+    add(rbox(0.19, 0.19, 0.1, 0.045), inF(F4, 0, 0.01, 0.14, 0.2, 0, 0), 'Main', 'LowerLeg' + sd);
+    add(cyl(0.09, 0.09, 0.72), inF(F4, 0, 0.4, 0), 'Grey', 'LowerLeg' + sd);
+    add(heavy ? rbox(0.3, 0.54, 0.32, 0.08) : rbox(0.25, 0.5, 0.27, 0.07), inF(F4, 0, 0.36, 0.02), 'Main', 'LowerLeg' + sd);
+    add(rbox(0.17, 0.46, 0.06, 0.025), inF(F4, 0, 0.38, heavy ? 0.19 : 0.165), 'Main', 'LowerLeg' + sd);
+    add(cyl(0.024, 0.024, 0.46, 6), inF(F4, 0, 0.4, -0.15), 'Chrome', 'LowerLeg' + sd);
+    // foot
+    add(sph(), M(Ft.x, 0.19, -0.11, 0, 0, 0, 0.1), 'Grey', 'Foot' + sd);
+    add(rbox(0.27, 0.15, 0.5, 0.05), M(Ft.x, 0.085, 0.05), 'Main', 'Foot' + sd);
+    add(rbox(0.25, 0.1, 0.16, 0.04), M(Ft.x, 0.06, 0.33), 'Grey', 'Foot' + sd);
+    add(rbox(0.22, 0.12, 0.12, 0.04), M(Ft.x, 0.07, -0.21), 'Grey', 'Foot' + sd);
+  }
+  return P;
+}
+function buildDroid(src, kit) {
+  const s = T.SkeletonUtils.clone(src); s.updateMatrixWorld(true);
+  const bones = {}, list = [], drop = [];
+  s.traverse((o) => { if (o.isBone) { bones[o.name] = o; list.push(o); } else if (o.isMesh) drop.push(o); });
+  for (const o of drop) o.parent.remove(o);
+  const B = {}; for (const k in bones) B[k] = bones[k].getWorldPosition(new V3());
+  // Parts on the forearms were laid out shortened: stretch them back so the bone scale shrinks them into place.
+  const corr = {};
+  for (const sd of ['L', 'R']) { const E = B['LowerArm' + sd]; corr[sd] = new T.Matrix4().makeTranslation(E.x, E.y, E.z).multiply(new T.Matrix4().makeScale(1 / FORE, 1 / FORE, 1 / FORE)).multiply(new T.Matrix4().makeTranslation(-E.x, -E.y, -E.z)); }
+  const foreSide = (name) => { for (let b = bones[name]; b; b = b.parent) if (/^LowerArm[LR]$/.test(b.name)) return b.name.slice(-1); return ''; };
+  const skel = new T.Skeleton(list, list.map((b) => b.matrixWorld.clone().invert()));
+  const byMat = {};
+  for (const [geo, m, mat, bone] of droidParts(B, kit)) {
+    if (!bones[bone]) throw new Error('no bone ' + bone);
+    const sd = foreSide(bone);
+    (byMat[mat] = byMat[mat] || []).push([geo, sd ? corr[sd].clone().multiply(m) : m, list.indexOf(bones[bone])]);
+  }
+  const out = { scene: s, muzzle: null };
+  for (const mat in byMat) {
+    const ps = byMat[mat], geo = merge(ps.map((p) => [p[0], p[1]])), n = geo.attributes.position.count;
+    const si = new Uint16Array(n * 4), sw = new Float32Array(n * 4);
+    let o = 0;
+    for (const p of ps) { const c = p[0].attributes.position.count; for (let k = 0; k < c; k++) { si[(o + k) * 4] = p[2]; sw[(o + k) * 4] = 1; } o += c; p[0].dispose(); }
+    geo.setAttribute('skinIndex', new T.Uint16BufferAttribute(si, 4)); geo.setAttribute('skinWeight', new T.Float32BufferAttribute(sw, 4));
+    const mesh = new T.SkinnedMesh(geo, new T.MeshStandardMaterial({ name: mat }));
+    s.add(mesh); mesh.updateMatrixWorld(true); mesh.bind(skel, mesh.matrixWorld);
+  }
+  if (kit === 'gunner') {
+    const E = B.LowerArmR, Pm = E.clone().lerp(B.Palm2R, FORE), tip = frameM(E, Pm, new V3(0, 1, 0)).multiply(M(0, 1.15, 0.23));
+    const w = new V3().setFromMatrixPosition(corr.R.clone().multiply(tip));
+    out.muzzle = bones.LowerArmR.worldToLocal(w);
+  }
+  return out;
 }
 function robotMat(src, c) {
-  const m = src.clone();
-  if (src.name === 'Main') { m.color.setHex(c.main); m.metalness = 0.35; m.roughness = 0.42; }
-  else if (src.name === 'Grey') { m.color.setHex(c.grey); m.metalness = 0.55; m.roughness = 0.38; }
-  else { m.metalness = 0.4; m.roughness = 0.22; }
-  m.emissive = new T.Color(0, 0, 0);
+  const n = src.name, m = new T.MeshStandardMaterial({ name: n });
+  if (n === 'Main') { m.color.setHex(c.main); m.metalness = 0.72; m.roughness = 0.36; }
+  else if (n === 'Grey') { m.color.setHex(c.grey); m.metalness = 0.82; m.roughness = 0.48; }
+  else if (n === 'Chrome') { m.color.setHex(0xc4c9d0); m.metalness = 1; m.roughness = 0.22; }
+  else { m.color.setHex(0x050607); m.metalness = 0.6; m.roughness = 0.14; }
   return m;
 }
 const missileGeo = merge([[G.cyl, M(0, 0, 0, Math.PI / 2, 0, 0, 0.022, 0.26, 0.022)], [G.cone, M(0, 0, 0.16, Math.PI / 2, 0, 0, 0.022, 0.06, 0.022)],
   [G.box, M(0, 0, -0.11, 0, 0, 0, 0.09, 0.004, 0.04)], [G.box, M(0, 0, -0.11, 0, 0, 0, 0.004, 0.09, 0.04)]]);
 
-/* ================= First-person blaster ================= */
+/* ================= First-person rifle, drawn by its own camera like a console shooter's weapon view ================= */
+renderer.autoClear = false; renderer.info.autoReset = false;
+const gunScene = new T.Scene();
+const gunCam = new T.PerspectiveCamera(50, 1, 0.01, 10);
+const gunHemi = new T.HemisphereLight(0xffffff, 0x404040, 1); gunScene.add(gunHemi);
+const gunSun = new T.DirectionalLight(0xffffff, 1); gunSun.position.set(0.3, 1, 0.7); gunScene.add(gunSun);
+camera.remove(muzzleL); muzzleL.distance = 1.2; muzzleL.color.set(0xffb060); gunScene.add(muzzleL);
+scene.remove(ovMesh); gunScene.add(ovMesh);
+const retTex = ctex(128, 128, (g) => {
+  g.strokeStyle = '#ff3b22'; g.fillStyle = '#ff3b22'; g.shadowColor = '#ff2a10'; g.shadowBlur = 8; g.lineWidth = 6;
+  g.beginPath(); g.arc(64, 64, 44, 0, TAU); g.stroke(); g.beginPath(); g.arc(64, 64, 6, 0, TAU); g.fill();
+  for (const a of [0, Math.PI / 2, Math.PI, Math.PI * 1.5]) { g.beginPath(); g.moveTo(64 + Math.cos(a) * 44, 64 + Math.sin(a) * 44); g.lineTo(64 + Math.cos(a) * 54, 64 + Math.sin(a) * 54); g.stroke(); }
+});
+const GM = {
+  metal: new T.MeshStandardMaterial({ color: 0x1d1e21, metalness: 0.55, roughness: 0.4 }),
+  steel: new T.MeshStandardMaterial({ color: 0x2c2e32, metalness: 0.85, roughness: 0.32 }),
+  tan: new T.MeshStandardMaterial({ color: 0x6e5d45, metalness: 0.0, roughness: 0.72 }),
+  poly: new T.MeshStandardMaterial({ color: 0x232427, metalness: 0.05, roughness: 0.62 }),
+  rubber: new T.MeshStandardMaterial({ color: 0x0b0b0c, metalness: 0.0, roughness: 0.9 }),
+  glass: new T.MeshStandardMaterial({ color: 0x9fc4d8, metalness: 0.2, roughness: 0.05, transparent: true, opacity: 0.12, depthWrite: false }),
+  glove: new T.MeshStandardMaterial({ color: 0x29282a, metalness: 0.0, roughness: 0.85 }),
+  sleeve: new T.MeshStandardMaterial({ color: 0x3b4030, metalness: 0.0, roughness: 0.95 }),
+  brass: new T.MeshStandardMaterial({ color: 0xc89b3c, metalness: 1.0, roughness: 0.28 }),
+  dot: new T.MeshBasicMaterial({ map: retTex, color: 0xffffff, transparent: true, depthWrite: false, blending: T.AdditiveBlending, fog: false })
+};
+// Side profile (x = forward, y = up) extruded sideways; forward ends up along -Z.
+function ext(pts, depth, bev = 0.0015) {
+  const sh = new T.Shape(); pts.forEach(([x, y], i) => (i ? sh.lineTo(x, y) : sh.moveTo(x, y))); sh.closePath();
+  const g = new T.ExtrudeGeometry(sh, { depth, bevelEnabled: bev > 0, bevelThickness: bev, bevelSize: bev, bevelSegments: 1, steps: 1, curveSegments: 4 });
+  g.translate(0, 0, -depth / 2); g.rotateY(Math.PI / 2);
+  return g;
+}
+function between(a, b, r) { const d = new V3().subVectors(b, a), len = d.length(); return new T.Matrix4().compose(a.clone().add(b).multiplyScalar(0.5), new T.Quaternion().setFromUnitVectors(_yAxis, d.normalize()), new V3(r, len, r)); }
+const flashTex = ctex(128, 128, (g) => {
+  g.translate(64, 64);
+  g.fillStyle = radial(g, 0, 0, 30, [[0, 'rgba(255,255,240,1)'], [0.4, 'rgba(255,220,150,.9)'], [1, 'rgba(255,150,60,0)']]); g.beginPath(); g.arc(0, 0, 30, 0, TAU); g.fill();
+  for (let i = 0; i < 6; i++) {
+    g.rotate(TAU / 6 + rand(-0.2, 0.2)); const L = rand(46, 62), lg = g.createLinearGradient(0, 0, L, 0);
+    lg.addColorStop(0, 'rgba(255,240,200,.95)'); lg.addColorStop(1, 'rgba(255,140,40,0)'); g.fillStyle = lg;
+    g.beginPath(); g.moveTo(0, -5); g.lineTo(L, 0); g.lineTo(0, 5); g.closePath(); g.fill();
+  }
+});
 const gun = new T.Group();
-let gunGlowMesh;
+let magMesh;
 {
-  const F = [], A = [], Gl = [];
-  F.push([G.box, M(0, 0, 0, 0, 0, 0, 0.04, 0.05, 0.2)]);
-  F.push([G.box, M(0, 0.003, -0.155, 0, 0, 0, 0.03, 0.036, 0.12)]);
-  F.push([G.cyl, M(0, 0.005, -0.27, Math.PI / 2, 0, 0, 0.009, 0.12, 0.009)]);
-  A.push([G.cyl8, M(0, 0.005, -0.34, Math.PI / 2, 0, 0, 0.014, 0.03, 0.014)]);
-  A.push([G.box, M(0, 0.029, -0.04, 0, 0, 0, 0.014, 0.008, 0.18)]);
-  A.push([G.box, M(0, 0.045, 0.02, 0, 0, 0, 0.024, 0.022, 0.004)]);
-  A.push([G.box, M(0, 0.045, -0.02, 0, 0, 0, 0.024, 0.022, 0.004)]);
-  F.push([G.box, M(0, -0.052, 0.055, 0.32, 0, 0, 0.026, 0.07, 0.034)]);
-  F.push([G.box, M(0, -0.048, -0.04, -0.12, 0, 0, 0.024, 0.06, 0.038)]);
-  Gl.push([G.box, M(0.0206, 0.004, -0.03, 0, 0, 0, 0.002, 0.007, 0.13)]);
-  Gl.push([G.box, M(-0.0206, 0.004, -0.03, 0, 0, 0, 0.002, 0.007, 0.13)]);
-  Gl.push([G.box, M(0, 0.045, 0, 0, 0, 0, 0.01, 0.003, 0.025)]);
-  gunGlowMesh = new T.Mesh(merge(Gl), MAT.gunGlow);
-  gun.add(new T.Mesh(merge(F), MAT.gun), new T.Mesh(merge(A), MAT.gunTrim), gunGlowMesh);
-  gun.traverse((o) => { o.renderOrder = 20; });
+  const RB = (w, h, d, r, x, y, z, rx = 0, ry = 0, rz = 0) => [rbox(w, h, d, r), M(x, y, z, rx, ry, rz)];
+  const CY = (r, len, x, y, z, rx = Math.PI / 2, ry = 0, rz = 0, n = 14) => [new T.CylinderGeometry(r, r, len, n), M(x, y, z, rx, ry, rz)];
+  const B = [], FD = [], P = [], S = [], R = [], GL = [], SL = []; // anodised metal, FDE polymer, black polymer, steel, rubber/recess, gloves, sleeves
+  // lower receiver, magwell, trigger group
+  B.push(RB(0.026, 0.04, 0.2, 0.003, 0, -0.012, -0.02), RB(0.03, 0.036, 0.068, 0.004, 0, -0.046, -0.064), RB(0.007, 0.004, 0.058, 0.0015, 0, -0.054, 0.004), RB(0.007, 0.016, 0.005, 0.0015, 0, -0.046, -0.024));
+  S.push(RB(0.004, 0.02, 0.006, 0.0015, 0, -0.041, 0.004, 0.3));
+  B.push(CY(0.0045, 0.03, 0.0, -0.004, 0.04, 0, 0, Math.PI / 2, 10));
+  // upper receiver: rail, port cover, forward assist, charging handle
+  B.push(RB(0.03, 0.038, 0.22, 0.004, 0, 0.026, -0.012), RB(0.022, 0.008, 0.22, 0.002, 0, 0.049, -0.012));
+  for (let i = 0; i < 12; i++) B.push(RB(0.024, 0.004, 0.008, 0.001, 0, 0.0545, -0.11 + i * 0.0175));
+  P.push(RB(0.002, 0.017, 0.052, 0.0008, 0.0156, 0.027, -0.03));
+  B.push(CY(0.0065, 0.018, 0.019, 0.036, 0.05, Math.PI / 2, 0, 0, 10), RB(0.03, 0.007, 0.016, 0.002, 0, 0.046, 0.104), RB(0.046, 0.006, 0.009, 0.002, 0, 0.046, 0.11), RB(0.006, 0.012, 0.012, 0.002, 0.017, 0.037, 0.022));
+  // handguard: M-LOK slots, rail, end cap
+  FD.push([rbox(0.044, 0.048, 0.24, 0.007, 2), M(0, 0.026, -0.244)]);
+  B.push(RB(0.02, 0.006, 0.24, 0.002, 0, 0.053, -0.244), RB(0.046, 0.05, 0.008, 0.004, 0, 0.026, -0.366));
+  for (let i = 0; i < 12; i++) B.push(RB(0.022, 0.004, 0.008, 0.001, 0, 0.0575, -0.135 - i * 0.0185));
+  for (let i = 0; i < 4; i++) for (const sx of [1, -1]) R.push(RB(0.002, 0.009, 0.028, 0.001, 0.0222 * sx, 0.021, -0.165 - i * 0.05));
+  for (let i = 0; i < 4; i++) R.push(RB(0.012, 0.002, 0.028, 0.001, 0, 0.0018, -0.165 - i * 0.05));
+  // barrel, birdcage flash hider, folded front sight
+  S.push(CY(0.0085, 0.15, 0, 0.028, -0.44), CY(0.0112, 0.052, 0, 0.028, -0.528));
+  for (let i = 0; i < 3; i++) R.push(RB(0.0024, 0.008, 0.026, 0.0008, 0.0104 * Math.cos(i * 2.1), 0.028 + 0.0104 * Math.sin(i * 2.1), -0.53, 0, 0, i * 2.1));
+  B.push(RB(0.014, 0.01, 0.024, 0.002, 0, 0.0625, -0.35));
+  // buffer tube, stock, buttpad, pistol grip
+  B.push(CY(0.0135, 0.22, 0, 0.022, 0.19));
+  FD.push([ext([[-0.2, 0.046], [-0.33, 0.054], [-0.346, 0.05], [-0.35, -0.04], [-0.336, -0.07], [-0.3, -0.06], [-0.25, -0.022], [-0.2, -0.008]], 0.034, 0.003), new T.Matrix4()]);
+  R.push(RB(0.038, 0.128, 0.012, 0.004, 0, -0.008, 0.353));
+  P.push([ext([[0.0, -0.028], [0.031, -0.028], [0.009, -0.124], [-0.034, -0.12]], 0.026, 0.003), new T.Matrix4()]);
+  // holographic sight: base, hood and window
+  B.push(RB(0.034, 0.012, 0.07, 0.003, 0, 0.0625, -0.042), RB(0.026, 0.006, 0.06, 0.002, 0, 0.0545, -0.042));
+  for (const sx of [1, -1]) B.push(RB(0.003, 0.033, 0.046, 0.0012, 0.0175 * sx, 0.085, -0.03));
+  B.push(RB(0.038, 0.004, 0.046, 0.0012, 0, 0.1025, -0.03), RB(0.03, 0.014, 0.016, 0.003, 0, 0.0755, -0.068));
+  R.push(RB(0.005, 0.004, 0.003, 0.001, -0.009, 0.062, -0.006), RB(0.005, 0.004, 0.003, 0.001, 0.009, 0.062, -0.006));
+  // gloved hands
+  GL.push(RB(0.05, 0.022, 0.078, 0.009, -0.004, -0.006, -0.27, 0, 0, 0.22), [new T.CapsuleGeometry(0.0088, 0.046, 4, 10), M(-0.027, 0.036, -0.262, Math.PI / 2, 0, 0)]);
+  for (let i = 0; i < 4; i++) GL.push([new T.CapsuleGeometry(0.0084, 0.022, 4, 10), M(0.027, 0.004 + i * 0.0115, -0.236 - i * 0.0175, 0.15, 0, 0.45)]);
+  GL.push(RB(0.05, 0.074, 0.054, 0.014, 0, -0.074, 0.008, -0.32), [new T.CapsuleGeometry(0.0072, 0.026, 4, 10), M(0.0125, -0.039, -0.008, Math.PI / 2 - 0.15, 0, 0)], [new T.CapsuleGeometry(0.008, 0.03, 4, 10), M(-0.017, -0.026, 0.02, 1.2, 0, 0.3)]);
+  // sleeves: tapered, a cuff at the wrist
+  const arm = (a, b, r0, r1) => { const d = new V3().subVectors(b, a), len = d.length(); return [new T.CylinderGeometry(r1, r0, len, 14), new T.Matrix4().compose(a.clone().add(b).multiplyScalar(0.5), new T.Quaternion().setFromUnitVectors(_yAxis, d.normalize()), new V3(1, 1, 1))]; };
+  const wL = new V3(-0.012, -0.022, -0.238), eL = new V3(-0.17, -0.31, 0.05), wR = new V3(0.008, -0.112, 0.03), eR = new V3(0.13, -0.4, 0.3);
+  SL.push(arm(wL.clone().lerp(eL, 0.06), eL, 0.025, 0.038), arm(wR.clone().lerp(eR, 0.06), eR, 0.027, 0.04));
+  GL.push(arm(wL, wL.clone().lerp(eL, 0.08), 0.022, 0.026), arm(wR, wR.clone().lerp(eR, 0.08), 0.024, 0.028));
+  const parts = [[B, GM.metal], [FD, GM.tan], [P, GM.poly], [S, GM.steel], [R, GM.rubber], [GL, GM.glove], [SL, GM.sleeve]];
+  for (const [list, mat] of parts) gun.add(new T.Mesh(merge(list), mat));
+  // magazine is separate so it can drop out during reloads
+  magMesh = new T.Group();
+  magMesh.add(new T.Mesh(ext([[0.036, -0.062], [0.092, -0.062], [0.11, -0.13], [0.126, -0.2], [0.072, -0.212], [0.056, -0.13]], 0.022, 0.002), GM.poly));
+  magMesh.add(new T.Mesh(merge([[rbox(0.026, 0.012, 0.06, 0.003), M(0, -0.21, 0.1, -0.24, 0, 0)]]), GM.metal));
+  gun.add(magMesh);
+  const glass = new T.Mesh(new T.PlaneGeometry(0.032, 0.032), GM.glass); glass.position.set(0, 0.0845, -0.012); gun.add(glass);
+  const ret = new T.Mesh(quadGeo, GM.dot); ret.position.set(0, 0.0845, -0.0115); ret.scale.setScalar(0.012); gun.add(ret);
 }
-camera.add(gun); gun.visible = false;
-const gunMuzzleLocal = new V3(0, 0.005, -0.36);
-const gunBase = new V3(), gunBaseQ = new T.Quaternion();
-let gunScale = 1, recoil = 0, recoilV = 0, swayX = 0, swayY = 0, prevYaw = 0, prevPitch = 0, muzzleFlash = 0;
+gun.traverse((o) => { o.renderOrder = 20; });
+gunScene.add(gun); gun.visible = false;
+const flash = new T.Mesh(quadGeo, new T.MeshBasicMaterial({ map: flashTex, color: 0xffe0b0, transparent: true, depthWrite: false, depthTest: false, blending: T.AdditiveBlending, fog: false }));
+flash.visible = false; flash.renderOrder = 25; gunScene.add(flash);
+const flash2 = new T.Mesh(quadGeo, flash.material); flash2.visible = false; flash2.renderOrder = 25; gunScene.add(flash2);
+const MUZZLE = new V3(0, 0.028, -0.555), PORT = new V3(0.018, 0.032, -0.03);
+const SHELL_MAX = 24;
+const shellMesh = new T.InstancedMesh(new T.CylinderGeometry(0.0034, 0.0034, 0.022, 8), GM.brass, SHELL_MAX);
+shellMesh.instanceMatrix.setUsage(T.DynamicDrawUsage); shellMesh.frustumCulled = false; shellMesh.count = 0; shellMesh.renderOrder = 21; gunScene.add(shellMesh);
+const shells = [], _ss = new V3(1, 1, 1);
+function ejectShell() {
+  gun.updateMatrixWorld(true);
+  shells.push({ p: PORT.clone().applyMatrix4(gun.matrixWorld), v: new V3(rand(0.7, 1.1), rand(0.7, 1.1), rand(0.1, 0.4)),
+    q: new T.Quaternion().setFromEuler(new T.Euler(rand(0, 3), rand(0, 3), rand(0, 3))), w: new V3(rand(-25, 25), rand(-25, 25), rand(-25, 25)), life: 0.7 });
+  if (shells.length > SHELL_MAX) shells.shift();
+  sfx.clink(rand(0.38, 0.6));
+}
+function updateShells(dt) {
+  let k = 0;
+  for (let i = shells.length - 1; i >= 0; i--) {
+    const s = shells[i]; s.life -= dt;
+    if (s.life <= 0) { shells.splice(i, 1); continue; }
+    s.v.y -= 6 * dt; s.p.addScaledVector(s.v, dt); s.q.multiply(_q2.setFromEuler(_e.set(s.w.x * dt, s.w.y * dt, s.w.z * dt)));
+    _m4.compose(s.p, s.q, _ss); shellMesh.setMatrixAt(k++, _m4);
+  }
+  shellMesh.count = k; shellMesh.instanceMatrix.needsUpdate = true;
+}
+const hipPos = new V3(), adsPos = new V3(0, -0.0845, -0.098), hipQ = new T.Quaternion(), _gq = new T.Quaternion(), _ge = new T.Euler();
+let recoil = 0, recoilV = 0, swayX = 0, swayY = 0, prevYaw = 0, prevPitch = 0, muzzleFlash = 0;
 function layoutGun() {
-  const hh = 0.35 * Math.tan(camera.fov * D2R / 2), hw = hh * camera.aspect;
-  gunScale = Math.min(hh, hw) / 0.1 * 0.62;
-  gunBase.set(hw * 0.6, -hh * 0.74, -0.35);
-  gun.scale.setScalar(gunScale);
-  _m4.lookAt(gunBase, _v.set(0, 0, -18), _yAxis); gunBaseQ.setFromRotationMatrix(_m4);
+  gunCam.aspect = camera.aspect; gunCam.fov = camera.aspect > 1 ? 50 : 62; gunCam.updateProjectionMatrix();
+  const hh = 0.42 * Math.tan(gunCam.fov * D2R / 2), hw = hh * gunCam.aspect;
+  hipPos.set(Math.min(0.14, hw * 0.42), -hh * 0.64, -0.37);
+  _m4.lookAt(hipPos, _v.set(0, -0.02, -6), _yAxis); hipQ.setFromRotationMatrix(_m4);
 }
+// Where tracers start: the rifle's muzzle as seen on screen, mapped into the world.
 const _mz = new V3();
-function muzzleWorld(out) { gun.updateMatrixWorld(true); return out.copy(gunMuzzleLocal).applyMatrix4(gun.matrixWorld); }
+function muzzleWorld(out) {
+  gun.updateMatrixWorld(true);
+  _v.copy(MUZZLE).applyMatrix4(gun.matrixWorld).project(gunCam);
+  return out.set(_v.x, _v.y, 0.5).unproject(camera).sub(camPos).normalize().multiplyScalar(0.8).add(camPos);
+}
 
 /* ================= Audio (synthesised, no files) ================= */
 const sfx = (() => {
@@ -819,7 +1097,8 @@ const sfx = (() => {
       if (l.forwardX) { const t = ctx.currentTime; l.forwardX.setValueAtTime(fv.x, t); l.forwardY.setValueAtTime(fv.y, t); l.forwardZ.setValueAtTime(fv.z, t); l.upX.setValueAtTime(uv.x, t); l.upY.setValueAtTime(uv.y, t); l.upZ.setValueAtTime(uv.z, t); }
       else if (l.setOrientation) l.setOrientation(fv.x, fv.y, fv.z, uv.x, uv.y, uv.z);
     },
-    shot() { if (!ok()) return; const t = now(); osc('square', 1300 * rand(0.95, 1.05), 160, t, 0.08, 0.06, master); osc('sine', 220, 60, t, 0.1, 0.32, master); noise(t, 0.07, 0.2, master, 'bandpass', 4200, 1500, 0.9); },
+    shot() { if (!ok()) return; const t = now(); noise(t, 0.045, 0.7, master, 'highpass', 1400, 900, 0.7, 0.001); osc('sine', 160 * rand(0.95, 1.05), 42, t, 0.13, 0.8, master, 0.001); osc('square', 2600, 1900, t + 0.003, 0.012, 0.06, master, 0.001); noise(t + 0.015, 0.4, 0.13, master, 'lowpass', 1600, 280, 0.6, 0.02); },
+    clink(delay) { if (!ok()) return; const t = now() + (delay || 0); osc('triangle', rand(4200, 5200), rand(3800, 4800), t, 0.06, 0.05, master, 0.001); osc('triangle', rand(6000, 7000), 5500, t + 0.05, 0.04, 0.03, master, 0.001); },
     hit(pos, crit) { if (!ok()) return; const t = now(), d = out(pos); osc('triangle', crit ? 1700 : 2600, crit ? 900 : 1900, t, 0.07, 0.25, d); noise(t, 0.04, 0.18, d, 'highpass', 5000, 5000, 0.7); },
     kill(pos) { if (!ok()) return; const t = now(), d = out(pos); osc('sawtooth', 600, 90, t, 0.35, 0.16, d); },
     boom(pos, big) { if (!ok()) return; const t = now(), d = out(pos); noise(t, big ? 1.6 : 0.9, big ? 1.4 : 1.0, d, 'lowpass', big ? 2400 : 2000, 90, 0.8, 0.004); osc('sine', 120, 30, t, big ? 1.0 : 0.6, big ? 1.1 : 0.8, d); noise(t + 0.05, big ? 2.2 : 1.2, big ? 0.35 : 0.22, d, 'lowpass', 600, 80, 0.5, 0.1); },
@@ -827,7 +1106,7 @@ const sfx = (() => {
     charge(pos) { if (!ok()) return; const t = now(), d = out(pos); osc('sine', 260, 1400, t, 0.06, 0.16, d, 0.65); },
     hurt() { if (!ok()) return; const t = now(); osc('sine', 90, 40, t, 0.35, 0.9, master); noise(t, 0.4, 0.5, master, 'bandpass', 1800, 400, 0.6); },
     beep(pos) { if (!ok()) return; const t = now(), d = out(pos); osc('square', 1500, 1500, t, 0.06, 0.12, d); },
-    reload() { if (!ok()) return; const t = now(); noise(t, 0.04, 0.3, master, 'bandpass', 2500, 2500, 2); osc('sawtooth', 200, 700, t + 0.08, 0.5, 0.05, master, 0.4); noise(t + 1.15, 0.05, 0.35, master, 'bandpass', 3000, 3000, 2); },
+    reload() { if (!ok()) return; const t = now(); noise(t + 0.2, 0.04, 0.35, master, 'bandpass', 2200, 2200, 2); osc('square', 900, 500, t + 0.22, 0.03, 0.05, master); noise(t + 0.98, 0.05, 0.45, master, 'bandpass', 1800, 1800, 2.5); osc('square', 700, 400, t + 0.99, 0.03, 0.06, master); noise(t + 1.24, 0.06, 0.5, master, 'bandpass', 3000, 2500, 1.5); osc('triangle', 1200, 600, t + 1.25, 0.05, 0.08, master); },
     emp() { if (!ok()) return; const t = now(); noise(t, 1.3, 0.8, master, 'lowpass', 5000, 100, 0.7, 0.01); osc('sine', 500, 35, t, 1.2, 0.7, master); osc('sawtooth', 120, 40, t, 0.9, 0.2, master); },
     pickup() { if (!ok()) return; const t = now(); [660, 880, 1320].forEach((f, i) => osc('sine', f, f, t + i * 0.07, 0.12, 0.2, master)); },
     alarm() { if (!ok()) return; const t = now(); for (let i = 0; i < 3; i++) { osc('square', 740, 740, t + i * 0.32, 0.13, 0.05, master); osc('square', 988, 988, t + i * 0.32 + 0.15, 0.13, 0.05, master); } },
@@ -861,9 +1140,10 @@ function initVoices() {
 /* ================= Game state ================= */
 let state = 'title';
 const mode = { cam: false, control: 'drag' };
-const MAG = 30, FIRE_INTERVAL = 0.11, RELOAD_TIME = 1.35;
+const MAG = 45, FIRE_INTERVAL = 0.1, RELOAD_TIME = 1.4;
 let score = 0, hp = 100, ammo = MAG, wave = 0, kills = 0, shots = 0, hits = 0, emp = 0, comboN = 0, comboT = -9, bestCombo = 0, overdrive = 0;
-let reloading = 0, fireT = 0, firing = false, bloom = 0, curLock = null;
+let reloading = 0, fireT = 0, firing = false, bloom = 0, curLock = null, btnFire = 0, adsOn = false, ads = 0, baseFov = 65;
+const bgBase = [1, 1, 0, 0];
 let queue = [], maxAlive = 4, spawnT = 0, intermission = 0, firstSpawn = true, waveIntro = '';
 let floorY = -settings.height;
 let shake = 0, dmgFx = 0, bgFlash = 0, empFx = 0, dmgArcT = 0, hmT = 0, bannerT = 0, toastT = 0, overT = -1, clock = 0;
@@ -892,20 +1172,23 @@ function warpFx(p, h, leaving) {
   sfx.warp(_v.set(p.x, floorY + h * 0.5, p.z), leaving);
 }
 function updateWarps(dt) { for (let i = warps.length - 1; i >= 0; i--) { warps[i].t += dt; if (warps[i].t > 0.8) warps.splice(i, 1); } }
+const _av1 = new V3(), _av2 = new V3(), _av3 = new V3(), _aq1 = new T.Quaternion(), _aq2 = new T.Quaternion(), _aq3 = new T.Quaternion();
 class Robot {
   constructor(type, pos, opt = {}) {
     const c = this.c = TYPES[type];
     this.type = type; this.show = !!opt.show; this.minion = !!opt.minion;
     this.s = c.h / ROBOT_H;
-    const root = this.root = T.SkeletonUtils.clone(robotTpl.scene);
+    const kit = this.kit = robotTpl.kits[c.kit];
+    const root = this.root = T.SkeletonUtils.clone(kit.scene);
     this.mats = {}; this.faces = []; this.skels = [];
+    this.glowMat = new T.MeshBasicMaterial({ color: c.glow, fog: false });
     const shared = new Map();
     root.traverse((o) => {
       if (o.isMesh) {
         o.frustumCulled = false;
         const n = o.material.name;
-        if (!this.mats[n]) this.mats[n] = robotMat(o.material, c);
-        o.material = this.mats[n];
+        if (n === 'Glow') o.material = this.glowMat;
+        else { if (!this.mats[n]) this.mats[n] = robotMat(o.material, c); o.material = this.mats[n]; }
         if (o.morphTargetDictionary && o.morphTargetDictionary.Angry !== undefined) this.faces.push(o);
         if (o.isSkinnedMesh) {
           // One skeleton per robot instead of one per body part: far less work per frame.
@@ -916,6 +1199,8 @@ class Robot {
       } else if (o.isBone) {
         if (o.name === 'Head_1') this.headBone = o; else if (o.name === 'Abdomen') this.bodyBone = o;
         else if (o.name === 'ShoulderL') this.shL = o; else if (o.name === 'ShoulderR') this.shR = o; else if (o.name === 'Palm2R') this.hand = o;
+        else if (o.name === 'LowerLegL') this.kneeL = o; else if (o.name === 'LowerLegR') this.kneeR = o; else if (o.name === 'UpperArmR') this.uaR = o;
+        else if (o.name === 'LowerArmL' || o.name === 'LowerArmR') { o.scale.setScalar(FORE); if (o.name === 'LowerArmR') this.foreR = o; }
       }
     });
     this.mood(this.show ? '' : 'Angry');
@@ -927,13 +1212,13 @@ class Robot {
     this.hpMax = Math.round(c.hp * diff.hp); this.hp = this.hpMax;
     this.t = 0; this.ph = rand(0, 9); this.state = opt.state || 'warp'; this.stateT = 0;
     this.warpT = this.state === 'warp' ? 0.9 : 0;
-    this.headC = new V3(); this.bodyC = new V3(); this.eyeL = new V3(); this.eyeR = new V3();
+    this.headC = new V3(); this.bodyC = new V3(); this.eyeL = new V3(); this.eyeR = new V3(); this.legL = new V3(); this.legR = new V3(); this.muz = new V3(); this.aimW = 0;
     this.flash = 0; this.stun = 0; this.charge = 0; this.dying = false; this.dead = false; this.removed = false; this.leaving = false;
     this.lastHit = -9; this.atkCd = 0.4; this.fireT = rand(1.4, 2.8) / diff.fire; this.burst = 0; this.burstT = 0; this.atkT = 3; this.atkI = 0;
     this.lane = rand(-1, 1); this.speedNow = 0; this.stepI = 0; this.audible = false; this.smokeT = 0; this.voice = null; this.ring = null;
     this.onceEnd = 0; this.waveT = rand(1.5, 3); this.punched = false; this.punchTs = 1;
     this.play('Idle', 0);
-    if (HITBOX) { const hm = new T.MeshBasicMaterial({ color: 0x00ff88, wireframe: true }); this.hb1 = new T.Mesh(G.lowSph, hm); this.hb2 = new T.Mesh(G.lowSph, hm); scene.add(this.hb1, this.hb2); }
+    if (HITBOX) { const hm = new T.MeshBasicMaterial({ color: 0x00ff88, wireframe: true }); this.hb = [0, 1, 2, 3].map(() => { const m = new T.Mesh(G.lowSph, hm); scene.add(m); return m; }); }
     if (this.state === 'warp') warpFx(this.p, c.h, false);
     bots.push(this);
     this.sync(0);
@@ -960,9 +1245,10 @@ class Robot {
     scene.remove(this.root); scene.remove(this.shadow);
     this.mixer.stopAllAction(); this.mixer.uncacheRoot(this.root);
     for (const k in this.mats) this.mats[k].dispose();
+    this.glowMat.dispose();
+    if (this.hb) for (const m of this.hb) scene.remove(m);
     for (const sk of this.skels) sk.dispose();
     this.shadowMat.dispose();
-    if (this.hb1) scene.remove(this.hb1, this.hb2);
     if (this.voice) { this.voice.d = null; this.voice = null; }
     const i = bots.indexOf(this); if (i >= 0) bots.splice(i, 1);
     if (showcase === this) showcase = null;
@@ -980,6 +1266,7 @@ class Robot {
     this.dying = true; this.dieT = 0; this.charge = 0;
     this.v.set(dir.x * 1.4, 0, dir.z * 1.4);
     this.play('Death', 0.1, true, this.type === 'titan' ? 0.55 : 1);
+    this.glowMat.color.multiplyScalar(0.25);
     this.mood('Surprised');
     kills++;
     comboN = clock - comboT < 2.8 ? comboN + 1 : 1; comboT = clock; bestCombo = Math.max(bestCombo, comboN);
@@ -1084,7 +1371,8 @@ class Robot {
   aiRanged(dt, d) {
     const k = mode.cam && settings.space !== 'out' ? 0.65 : 1, r0 = this.c.range[0] * k, r1 = this.c.range[1] * k, titan = this.type === 'titan';
     if (this.state === 'charge') {
-      this.facePlayer(dt, 8); this.v.multiplyScalar(1 - damp(8, dt)); this.speedNow = 0; this.play('Idle', 0.2);
+      this.facePlayer(dt, 8); this.v.multiplyScalar(1 - damp(8, dt)); this.speedNow = 0;
+      if (this.kit.muzzle) { if (this.curName !== 'Punch') { const a = this.play('Punch', 0.25, true); a.time = 0.33; a.paused = true; this.onceEnd = 0; } } else this.play('Idle', 0.2);
       this.charge = clamp(this.stateT / 0.75, 0, 1);
       if (this.stateT > 0.75) { this.setState('burst'); this.burst = titan ? (this.hp < this.hpMax * 0.3 ? 9 : 6) : 3; this.burstT = 0; }
       return;
@@ -1093,7 +1381,8 @@ class Robot {
       this.facePlayer(dt, 8); this.burstT -= dt;
       if (this.burstT <= 0 && this.burst > 0) {
         this.burst--; this.burstT = titan ? 0.1 : 0.16;
-        enemyBolt(this.burst % 2 ? this.eyeL : this.eyeR, diff.bolt * (titan ? 0.9 : 1), Math.round(diff.dmg * (titan ? 0.9 : 1)), titan ? 1.4 : 0.45);
+        if (this.kit.muzzle) muzzleFlashAt(this.muz, this.c.glow);
+        enemyBolt(this.kit.muzzle ? this.muz : this.burst % 2 ? this.eyeL : this.eyeR, diff.bolt * (titan ? 0.9 : 1), Math.round(diff.dmg * (titan ? 0.9 : 1)), titan ? 1.4 : 0.45);
       }
       if (this.burst <= 0) { this.setState('approach'); this.charge = 0; this.fireT = rand(2.4, 4) / diff.fire; this.ring = null; }
       return;
@@ -1132,25 +1421,46 @@ class Robot {
     }
     this.sync(dt);
   }
-  sync() {
+  sync(dt = 0) {
     let k = 1;
     if (this.warpT > 0) { const w = 1 - this.warpT / 0.9; k = w < 0.6 ? 0.05 + w / 0.6 * 1.03 : 1.08 - (w - 0.6) / 0.4 * 0.08; }
     if (this.leaving) k = Math.max(0.02, this.leaveT / 0.5);
     const r = this.root;
     r.scale.setScalar(this.s * k);
-    this.p.y = floorY; r.position.copy(this.p);
+    this.p.y = floorY; r.position.set(this.p.x, floorY, this.p.z);
     r.rotation.set(0, this.yaw + (this.stun > 0 ? rand(-0.07, 0.07) : 0), 0);
     r.updateMatrixWorld(true);
+    if (this.kit.muzzle) {
+      const aimT = this.alive && (this.state === 'charge' || this.state === 'burst') ? 1 : 0;
+      this.aimW += (aimT - this.aimW) * Math.min(1, dt * 7);
+      if (this.aimW > 0.01) this.aimArm(this.aimW);
+    }
     this.headC.copy(robotTpl.head); this.headBone.localToWorld(this.headC);
     this.bodyC.copy(robotTpl.body); this.bodyBone.localToWorld(this.bodyC);
     this.eyeL.copy(robotTpl.eyeL); this.headBone.localToWorld(this.eyeL);
     this.eyeR.copy(robotTpl.eyeR); this.headBone.localToWorld(this.eyeR);
-    const wf = this.warpT > 0 ? this.warpT / 0.9 : 0, f = this.flash * 0.8;
+    this.kneeL.getWorldPosition(this.legL); this.kneeR.getWorldPosition(this.legR);
+    if (this.kit.muzzle) { this.muz.copy(this.kit.muzzle); this.foreR.localToWorld(this.muz); }
+    const wf = this.warpT > 0 ? this.warpT / 0.9 : 0, f = this.flash * 0.45;
     for (const n in this.mats) this.mats[n].emissive.setRGB(f + wf * 0.25, f + wf * 0.75, f + wf);
     this.shadow.position.set(this.p.x, floorY + 0.012, this.p.z);
     this.shadow.scale.setScalar(this.c.h * 0.55 * k);
     this.shadowMat.opacity = (mode.cam ? 0.45 : 0.55) * (this.dying ? clamp(1 - this.dieT / 1.4, 0.3, 1) : 1) * (1 - wf * 0.8);
-    if (this.hb1) { this.hb1.position.copy(this.headC); this.hb1.scale.setScalar(1.32 * this.s); this.hb2.position.copy(this.bodyC); this.hb2.scale.set(0.85 * this.s, 1.45 * this.s, 0.85 * this.s); }
+    if (this.hb) {
+      const s = this.s, z = [[this.headC, robotTpl.headR, robotTpl.headR], [this.bodyC, robotTpl.bodyRx, robotTpl.bodyRy], [this.legL, LEG_RX, LEG_RY], [this.legR, LEG_RX, LEG_RY]];
+      z.forEach(([c, rx, ry], i) => { this.hb[i].position.copy(c); this.hb[i].scale.set(rx * s, ry * s, rx * s); });
+    }
+  }
+  // Turn the gunner's upper arm so its arm cannon points at the player.
+  aimArm(w) {
+    const ua = this.uaR;
+    ua.getWorldPosition(_av1);
+    _av2.copy(this.kit.muzzle); this.foreR.localToWorld(_av2);
+    _av2.sub(_av1).normalize(); _av3.set(0, -0.3, 0).sub(_av1).normalize();
+    _aq1.setFromUnitVectors(_av2, _av3); _aq2.identity().slerp(_aq1, w);
+    ua.getWorldQuaternion(_aq1); _aq1.premultiply(_aq2);
+    ua.parent.getWorldQuaternion(_aq3).invert(); ua.quaternion.copy(_aq3.multiply(_aq1));
+    ua.updateMatrixWorld(true);
   }
   drawGlows() {
     if (this.dead) return;
@@ -1158,7 +1468,7 @@ class Robot {
     if (this.warpT > 0) ei *= 1 - this.warpT / 0.9;
     if (this.leaving) ei *= this.leaveT / 0.5;
     if (this.stun > 0 && Math.random() < 0.4) ei = 0.05;
-    const e = this.c.eyes, sz = 0.05 * this.c.h * (1 + this.charge * 1.5);
+    const e = this.c.eyes, sz = 0.04 * this.c.h * (1 + this.charge * 1.5);
     glows.glow(this.eyeL, sz, ei * e[0], ei * e[1], ei * e[2]);
     glows.glow(this.eyeR, sz, ei * e[0], ei * e[1], ei * e[2]);
   }
@@ -1251,6 +1561,11 @@ function sparks(p, dir, n, crit) {
   for (let i = 0; i < n; i++) fx.add(p.x, p.y, p.z, -dir.x * rand(1, 4) + rand(-3, 3), -dir.y * rand(1, 4) + rand(-1, 4), -dir.z * rand(1, 4) + rand(-3, 3), rand(0.18, 0.45), 0.07, 0.015, 1, crit ? C.red : C.spark, C.ember, 2, -9);
   fx.add(p.x, p.y, p.z, 0, 0, 0, 0.07, 0.25, 0.4, 1, C.white, C.spark, 0, 0);
 }
+function muzzleFlashAt(p, col) {
+  _c.setHex(col); const cc = [_c.r, _c.g, _c.b];
+  fx.add(p.x, p.y, p.z, 0, 0, 0, 0.09, 0.12, 0.42, 1, C.white, cc, 0, 0);
+  for (let i = 0; i < 4; i++) fx.add(p.x, p.y, p.z, rand(-1.5, 1.5), rand(-1, 1.5), rand(-1.5, 1.5), rand(0.12, 0.25), 0.05, 0.01, 1, cc, C.ember, 2, -6);
+}
 function fireBurst(p, s) {
   for (let i = 0; i < 6; i++) fx.add(p.x + rand(-0.1, 0.1) * s, p.y + rand(-0.1, 0.1) * s, p.z + rand(-0.1, 0.1) * s, rand(-1, 1) * s, rand(-0.5, 1.5) * s, rand(-1, 1) * s, rand(0.25, 0.45), 0.4 * s, 1.1 * s, 1, C.fire0, C.fire1, 3, 1);
 }
@@ -1291,14 +1606,18 @@ function rayEllipsoid(center, quat, rx, ry, dir) {
   return t;
 }
 function raySphere(c, r, dir) { const t = c.dot(dir); if (t < 0) return -1; const d2 = c.lengthSq() - t * t; if (d2 > r * r) return -1; return t - Math.sqrt(r * r - d2); }
+const LEG_RX = 0.24, LEG_RY = 0.62; // leg hit zones, centred on the knees
 function aim(dir) {
   let best = null, bt = 1e9;
   for (const d of bots) {
     if (!d.targetable) continue;
     const as = 0.03 + d.bodyC.length() * 0.01, s = d.s;
-    const th = raySphere(d.headC, 1.32 * s + as * 0.6, dir), tb = rayEllipsoid(d.bodyC, IDQ, 0.85 * s + as, 1.45 * s + as, dir);
+    const th = raySphere(d.headC, robotTpl.headR * s + as * 0.6, dir), tb = rayEllipsoid(d.bodyC, IDQ, robotTpl.bodyRx * s + as, robotTpl.bodyRy * s + as, dir);
+    const l1 = rayEllipsoid(d.legL, IDQ, LEG_RX * s + as, LEG_RY * s + as, dir), l2 = rayEllipsoid(d.legR, IDQ, LEG_RX * s + as, LEG_RY * s + as, dir);
+    const tl = Math.min(l1 > 0 ? l1 : 1e9, l2 > 0 ? l2 : 1e9);
     if (th > 0 && (tb < 0 || th <= tb + 0.2 * d.c.h)) { if (th < bt) { bt = th; best = { kind: 'bot', obj: d, t: th, crit: true }; } }
-    else if (tb > 0 && tb < bt) { bt = tb; best = { kind: 'bot', obj: d, t: tb, crit: false }; }
+    else if (tb > 0 && tb <= tl) { if (tb < bt) { bt = tb; best = { kind: 'bot', obj: d, t: tb, crit: false }; } }
+    else if (tl < bt) { bt = tl; best = { kind: 'bot', obj: d, t: tl, crit: false, limb: true }; }
   }
   for (const b of bolts) { if (b.dead) continue; const t = raySphere(b.p, 0.22 + b.p.length() * 0.012, dir); if (t > 0 && t < bt) { bt = t; best = { kind: 'bolt', obj: b, t }; } }
   for (const m of missiles) { const t = raySphere(m.p, 0.3 + m.p.length() * 0.012, dir); if (t > 0 && t < bt) { bt = t; best = { kind: 'missile', obj: m, t }; } }
@@ -1308,12 +1627,12 @@ function aim(dir) {
 const _sd = new V3(), _end = new V3();
 function shoot() {
   ammo--; shots++; bloom = Math.min(1, bloom + 0.18);
-  const sp = 0.002 + bloom * 0.006;
+  const sp = (0.002 + bloom * 0.006) * (1 - 0.7 * ads);
   _sd.copy(camFwd).addScaledVector(camRight, rand(-sp, sp)).addScaledVector(camUp, rand(-sp, sp)).normalize();
   const h = aim(_sd);
   if (h) {
     _end.copy(_sd).multiplyScalar(h.t); hits++;
-    if (h.kind === 'bot') h.obj.hit((overdrive > 0 ? 2 : 1) * (h.crit ? (h.obj.type === 'titan' ? 3 : 2) : 1), _end, _sd, h.crit);
+    if (h.kind === 'bot') h.obj.hit((overdrive > 0 ? 2 : 1) * (h.crit ? (h.obj.type === 'titan' ? 3 : 2) : h.limb ? 0.75 : 1), _end, _sd, h.crit);
     else if (h.kind === 'bolt') { killBolt(h.obj, _end); score += 25; popup(_end, 'Intercept +25', 'cool'); }
     else if (h.kind === 'missile') { explode(h.obj.p, 0.6, 0xd8dce2); h.obj.remove(); score += 50; popup(_end, 'Missile down +50', 'cool'); }
     else collect(h.obj);
@@ -1321,7 +1640,7 @@ function shoot() {
   } else _end.copy(_sd).multiplyScalar(70);
   const m = muzzleWorld(_mz);
   tracers.push({ a: m.clone(), b: _end.clone(), dir: _end.clone().sub(m).normalize(), len: m.distanceTo(_end), t: 0 });
-  muzzleFlash = 1; recoilV += 2.6; muzzleL.intensity = 2.5;
+  muzzleFlash = 1; recoilV += 2.2 * (1 - 0.4 * ads); muzzleL.intensity = 3; ejectShell();
   fx.add(m.x, m.y, m.z, camFwd.x * 2, camFwd.y * 2 + 0.3, camFwd.z * 2, 0.25, 0.015, 0.05, 0.6, [0.9, 0.9, 0.9], [0.4, 0.4, 0.4], 3, 0.3);
   sfx.shot(); vibrate(6);
 }
@@ -1337,7 +1656,7 @@ function updateWeapon(dt) {
   const interval = overdrive > 0 ? FIRE_INTERVAL * 0.6 : FIRE_INTERVAL;
   const auto = mode.control === 'drag' && curLock && (curLock.kind !== 'bot' || curLock.t < 30);
   if (fireT > 0) fireT -= dt;
-  if ((firing || auto) && reloading <= 0 && fireT <= 0) {
+  if ((firing || btnFire > 0 || auto) && reloading <= 0 && fireT <= 0) {
     if (ammo <= 0) startReload();
     else { shoot(); fireT = interval + Math.min(fireT, 0); if (ammo <= 0) startReload(); }
   }
@@ -1356,12 +1675,12 @@ function makeWave(n) {
   for (let i = 0; i < gu; i++) L.push('gunner');
   for (let i = L.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [L[i], L[j]] = [L[j], L[i]]; }
   for (let i = 0; i < br; i++) L.splice(Math.floor(L.length * (0.5 + 0.4 * Math.random())), 0, 'brute');
-  const intro = n === 1 ? (mode.control === 'gyro' ? 'Robots incoming. Aim with your phone and tap to fire. Headshots do double damage.' : 'Robots incoming. Drag to aim. You fire automatically on target.')
+  const intro = n === 1 ? (mode.control === 'gyro' ? 'Robots incoming. Aim with your phone and hold FIRE to shoot. Headshots do double damage.' : 'Robots incoming. Drag to aim. You fire automatically on target.')
     : n === 2 ? 'Runners are fast. Stop them before they reach you.'
     : n === 3 ? 'Gunners shoot from a distance. Shoot their red bolts out of the air.'
     : n === 4 ? 'A Brute is coming. It hits hard.'
     : pick(['They are getting faster.', 'Check behind you.', 'Bigger squad incoming.', 'Keep your shield up.']);
-  return { list: L, max: Math.min(3 + Math.floor(n * 0.5), 7), intro };
+  return { list: L, max: Math.min(3 + Math.floor(n * 0.5), 6), intro };
 }
 function nextWave() {
   wave++; diff = difficulty(wave);
@@ -1493,7 +1812,7 @@ function updateHud(dt) {
   const hpv = Math.ceil(hp);
   if (cache.hp !== hpv) { cache.hp = hpv; E.hpNum.textContent = String(hpv); E.hpFill.style.transform = `scaleX(${(hp / 100).toFixed(3)})`; E.hpBox.classList.toggle('low', hp <= 30); }
   setText(E.ammo, 'ammo', reloading > 0 ? '--' : String(ammo));
-  setText(E.ammoHint, 'hint', reloading > 0 ? 'Reloading' : ammo <= 8 ? 'Tap to reload' : '');
+  setText(E.ammoHint, 'hint', reloading > 0 ? 'Reloading' : ammo <= 10 ? 'Reload' : '');
   E.reloadFill.style.transform = `scaleX(${reloading > 0 ? (1 - reloading / RELOAD_TIME).toFixed(3) : 0})`;
   const ev = Math.floor(emp);
   if (cache.emp !== ev) { cache.emp = ev; E.emp.style.setProperty('--c', ev); E.emp.classList.toggle('ready', ev >= 100); }
@@ -1501,6 +1820,7 @@ function updateHud(dt) {
   if (cache.lock !== locked) { cache.lock = locked; E.reticle.classList.toggle('lock', locked); }
   setText(E.range, 'range', locked ? `${curLock.t.toFixed(curLock.t < 10 ? 1 : 0)} m` : '');
   const sp = (1 + bloom * 0.7).toFixed(2); if (cache.sp !== sp) { cache.sp = sp; E.tk.style.transform = `scale(${sp})`; }
+  const ro = (1 - ads).toFixed(2); if (cache.ro !== ro) { cache.ro = ro; E.reticle.style.opacity = ro; E.range.style.opacity = ro; }
   if (hmT > 0) { hmT -= dt; if (hmT <= 0) E.reticle.classList.remove('hit', 'crit'); }
   if (bannerT > 0) { bannerT -= dt; if (bannerT <= 0) E.banner.classList.remove('on'); }
   if (dmgArcT > 0) { dmgArcT = Math.max(0, dmgArcT - dt * 1.2); E.dmg.style.opacity = dmgArcT.toFixed(2); }
@@ -1552,15 +1872,42 @@ function updateCamera(dt) {
 function updateGun(dt) {
   const dYaw = wrapA(camYaw - prevYaw), dPitch = camPitch - prevPitch; prevYaw = camYaw; prevPitch = camPitch;
   if (dt <= 0) return;
-  swayX = lerp(swayX, clamp(-dYaw / dt * 0.01, -0.05, 0.05), damp(10, dt));
-  swayY = lerp(swayY, clamp(-dPitch / dt * 0.01, -0.05, 0.05), damp(10, dt));
-  recoilV += (-recoil * 400 - recoilV * 28) * dt; recoil += recoilV * dt;
-  const sh = shake * 0.004;
-  gun.position.set(gunBase.x + swayX * gunScale * 0.3 + rand(-sh, sh), gunBase.y + swayY * gunScale * 0.3 - recoil * 0.01 + rand(-sh, sh), gunBase.z + recoil * 0.05 * gunScale);
-  gun.quaternion.copy(gunBaseQ).multiply(_q.setFromEuler(_e.set(recoil * 0.25, -swayX * 1.5, 0)));
-  muzzleFlash = Math.max(0, muzzleFlash - dt * 14); muzzleL.intensity = Math.max(0, muzzleL.intensity - dt * 30);
-  muzzleL.position.copy(gunBase).add(_v.set(0, 0.02, -0.2 * gunScale));
-  const rl = reloading > 0; MAT.gunGlow.color.setRGB(rl ? 1 : 0.45 * (0.3 + 0.7 * ammo / MAG), rl ? 0.3 : 0.83 * (0.3 + 0.7 * ammo / MAG), rl ? 0.15 : 1 * (0.3 + 0.7 * ammo / MAG));
+  const sw = 1 - 0.75 * ads;
+  swayX = lerp(swayX, clamp(-dYaw / dt * 0.012, -0.06, 0.06) * sw, damp(9, dt));
+  swayY = lerp(swayY, clamp(-dPitch / dt * 0.012, -0.06, 0.06) * sw, damp(9, dt));
+  recoilV += (-recoil * 420 - recoilV * 30) * dt; recoil += recoilV * dt;
+  let rk = 0, magY = 0, magVis = true;
+  if (reloading > 0) {
+    const rp = 1 - reloading / RELOAD_TIME;
+    rk = rp < 0.2 ? rp / 0.2 : rp > 0.82 ? (1 - rp) / 0.18 : 1; rk = rk * rk * (3 - 2 * rk);
+    if (rp > 0.15 && rp < 0.42) magY = -(((rp - 0.15) / 0.27) ** 2) * 0.4;
+    else if (rp >= 0.42 && rp < 0.52) magVis = false;
+    else if (rp >= 0.52 && rp < 0.75) magY = -0.18 * (1 - (rp - 0.52) / 0.23);
+  }
+  magMesh.position.set(0, magY, -magY * 0.25); magMesh.visible = magVis;
+  gun.position.lerpVectors(hipPos, adsPos, ads);
+  gun.position.x += swayX * 0.4 + Math.sin(clock * 1.3) * 0.0015 * (1 - ads);
+  gun.position.y += swayY * 0.4 + Math.sin(clock * 1.9) * 0.0012 * (1 - ads) - recoil * 0.004 - rk * 0.05;
+  gun.position.z += recoil * 0.035;
+  if (shake > 0.01) { gun.position.x += rand(-1, 1) * shake * 0.004; gun.position.y += rand(-1, 1) * shake * 0.004; }
+  gun.quaternion.copy(hipQ).slerp(IDQ, ads);
+  gun.quaternion.multiply(_gq.setFromEuler(_ge.set(recoil * 0.05 + rk * 0.35 + swayY * 0.6, -swayX * 1.2, -rk * 0.6 + swayX * 0.5)));
+  gun.updateMatrixWorld(true);
+  muzzleFlash = Math.max(0, muzzleFlash - dt * 16);
+  if (muzzleFlash > 0.35) {
+    flash.visible = flash2.visible = true; flash.position.copy(MUZZLE).applyMatrix4(gun.matrixWorld); flash.rotation.set(0, 0, rand(0, TAU)); flash.scale.setScalar(rand(0.15, 0.22) * (1 - 0.45 * ads));
+    // a second, stretched flash along the barrel so it reads from the side too
+    _v.set(0, 0, -1).applyQuaternion(gun.quaternion); flash2.position.copy(flash.position).addScaledVector(_v, 0.05);
+    _w.copy(flash.position).project(gunCam); _u.copy(flash.position).addScaledVector(_v, 0.1).project(gunCam);
+    flash2.rotation.set(0, 0, Math.atan2(_u.y - _w.y, (_u.x - _w.x) * gunCam.aspect)); flash2.scale.set(rand(0.2, 0.28) * (1 - 0.5 * ads), rand(0.06, 0.09), 1);
+    flash.material.depthTest = ads < 0.5;
+    muzzleL.position.copy(flash.position);
+  } else flash.visible = flash2.visible = false;
+  muzzleL.intensity = Math.max(0, muzzleL.intensity - dt * 40);
+  GM.dot.opacity = 0.25 + 0.75 * ads;
+  gunHemi.color.copy(hemi.color); gunHemi.groundColor.copy(hemi.groundColor); gunHemi.intensity = hemi.intensity;
+  gunSun.color.copy(sun.color); gunSun.intensity = sun.intensity * 0.9 + 0.2;
+  updateShells(dt);
 }
 function camReady() { return mode.cam && video.readyState >= 2 && video.videoWidth > 0; }
 const embedded = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
@@ -1663,12 +2010,18 @@ function updateProjection() {
     const sa = W / H, va = vw / vh;
     if (sa > va) { bgMat.uniforms.uScale.value.set(1, va / sa); bgMat.uniforms.uOffset.value.set(0, (1 - va / sa) / 2); }
     else { bgMat.uniforms.uScale.value.set(sa / va, 1); bgMat.uniforms.uOffset.value.set((1 - sa / va) / 2, 0); }
-  } else camera.fov = W > H ? 52 : 72;
+  } else { camera.fov = W > H ? 52 : 72; bgMat.uniforms.uScale.value.set(1, 1); bgMat.uniforms.uOffset.value.set(0, 0); }
   bgMat.uniforms.uAspect.value = W / H;
-  camera.updateProjectionMatrix();
-  const ps = renderer.domElement.height / (2 * Math.tan(camera.fov * D2R / 2));
-  fx.mat.uniforms.uScale.value = ps; smoke.mat.uniforms.uScale.value = ps;
+  baseFov = camera.fov; bgBase[0] = bgMat.uniforms.uScale.value.x; bgBase[1] = bgMat.uniforms.uScale.value.y; bgBase[2] = bgMat.uniforms.uOffset.value.x; bgBase[3] = bgMat.uniforms.uOffset.value.y;
+  applyZoom();
   layoutGun(); placeShowcase();
+}
+// Aiming down the sight zooms the camera image and the 3D view together.
+function applyZoom() {
+  const z = 1 + 0.5 * ads, u = bgMat.uniforms;
+  camera.fov = 2 * Math.atan(Math.tan(baseFov * D2R / 2) / z) / D2R; camera.updateProjectionMatrix();
+  u.uScale.value.set(bgBase[0] / z, bgBase[1] / z); u.uOffset.value.set(bgBase[2] + bgBase[0] * (1 - 1 / z) / 2, bgBase[3] + bgBase[1] * (1 - 1 / z) / 2);
+  const ps = renderer.domElement.height / (2 * Math.tan(camera.fov * D2R / 2)); fx.mat.uniforms.uScale.value = ps; smoke.mat.uniforms.uScale.value = ps;
 }
 const coarse = matchMedia('(pointer: coarse)').matches;
 function checkOrientation() { const portrait = coarse && innerHeight > innerWidth; E.rotate.hidden = !portrait; if (portrait && state === 'play') pause(); }
@@ -1796,7 +2149,7 @@ function beginGame() {
   if (mode.control === 'gyro' && !mode.cam) recenter();
   if (mode.control === 'drag') { look.yaw = 0; look.pitch = -0.12; }
   E.title.hidden = true; E.scan.hidden = true; E.over.hidden = true; E.pause.hidden = true; E.hud.hidden = false;
-  E.fire.hidden = mode.control !== 'drag';
+  E.fire.hidden = false; E.fireL.hidden = false; adsOn = false; ads = 0; btnFire = 0; E.adsBtn.setAttribute('aria-pressed', 'false');
   E.fovSet.hidden = !mode.cam; E.heightSet.hidden = !mode.cam; E.recenterBtn.hidden = mode.control !== 'gyro';
   gun.visible = true;
   if (showcase) showcase.leave();
@@ -1805,13 +2158,13 @@ function beginGame() {
 }
 function pause() {
   if (state !== 'play') return;
-  state = 'paused'; firing = false; E.pause.hidden = false; E.fire.classList.remove('on');
+  state = 'paused'; firing = false; releaseFire(); E.pause.hidden = false;
   try { if (document.pointerLockElement) document.exitPointerLock(); } catch (e) { /* ignore */ }
 }
 function resume() { if (state !== 'paused') return; state = 'play'; E.pause.hidden = true; }
 function gameOver() {
   state = 'over'; firing = false; overT = 1.4; dmgFx = 1; shake = 1; sfx.down(); vibrate([80, 60, 160]);
-  E.fire.classList.remove('on');
+  releaseFire();
   const isBest = score > best; if (isBest) { best = score; store.set('best', best); }
   E.overTitle.textContent = wave >= 5 ? 'Shield down, hero' : 'Shield down';
   E.overScore.textContent = score.toLocaleString('en-US');
@@ -1852,14 +2205,21 @@ window.addEventListener('pointermove', (e) => {
 const endPtr = (e) => { activePtr.delete(e.pointerId); if (mode.control === 'gyro' && !activePtr.size) firing = false; if (document.pointerLockElement) firing = false; if (drag && e.pointerId === drag.id) drag = null; };
 window.addEventListener('pointerup', endPtr); window.addEventListener('pointercancel', endPtr);
 document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && state === 'play' && mode.control === 'drag' && matchMedia('(pointer: fine)').matches) pause(); });
-E.fire.addEventListener('pointerdown', (e) => { e.preventDefault(); firing = true; E.fire.classList.add('on'); try { E.fire.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ } });
-for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) E.fire.addEventListener(ev, () => { firing = false; E.fire.classList.remove('on'); });
+function releaseFire() { btnFire = 0; E.fire.classList.remove('on'); E.fireL.classList.remove('on'); }
+for (const b of [E.fire, E.fireL]) {
+  b.addEventListener('pointerdown', (e) => { e.preventDefault(); if (!b.classList.contains('on')) { btnFire++; b.classList.add('on'); } try { b.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ } });
+  const up = () => { if (b.classList.contains('on')) { btnFire = Math.max(0, btnFire - 1); b.classList.remove('on'); } };
+  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, up);
+}
+function toggleAds() { if (state !== 'play') return; adsOn = !adsOn; E.adsBtn.setAttribute('aria-pressed', String(adsOn)); sfx.click(); }
+E.adsBtn.addEventListener('click', toggleAds);
 window.addEventListener('keydown', (e) => {
   keys[e.code] = true;
   if (state === 'play') {
     if (e.code === 'Space') { firing = true; e.preventDefault(); }
     else if (e.code === 'KeyR') startReload();
     else if (e.code === 'KeyE') useEmp();
+    else if (e.code === 'KeyQ') toggleAds();
     else if (e.code === 'KeyP') pause();
   } else if (state === 'paused' && (e.code === 'KeyP' || e.code === 'Escape')) resume();
 });
@@ -1914,7 +2274,6 @@ function drawBatches() {
     _w.copy(tr.a).addScaledVector(tr.dir, head);
     streaks.streak(_w, tr.dir, Math.max(len, 0.05), 0.045, 1, 0.86, 0.55);
   }
-  if (muzzleFlash > 0.05 && gun.visible) { const m = muzzleWorld(_mz); const s = gunScale * muzzleFlash; glows.glow(m, 0.16 * s * (0.8 + Math.random() * 0.5), 1, 0.75, 0.4); glows.glow(m, 0.06 * s, 1, 1, 1); }
   glows.end(); streaks.end();
 }
 function frame(dt) {
@@ -1924,6 +2283,8 @@ function frame(dt) {
   const live = state !== 'paused', gdt = live ? dt : 0;
   if (state === 'scan') updateScan(dt);
   if (state === 'play') { updateWave(dt); updateWeapon(dt); updateEmp(dt); }
+  const adsT = adsOn && reloading <= 0 && state === 'play' ? 1 : 0;
+  if (ads !== adsT) { ads += (adsT - ads) * damp(12, dt); if (Math.abs(ads - adsT) < 0.003) ads = adsT; applyZoom(); }
   if (state === 'over' && overT > 0) { overT -= dt; if (overT <= 0) E.over.hidden = false; }
   for (let i = bots.length - 1; i >= 0; i--) if (bots[i]) bots[i].update(gdt);
   if (gdt > 0) for (let i = 0; i < bots.length; i++) for (let j = i + 1; j < bots.length; j++) {
@@ -1972,7 +2333,10 @@ function render() {
   const low = state === 'play' && hp <= 30 ? 1 : 0;
   ovMesh.visible = dmgFx > 0.01 || low > 0 || empFx > 0.01;
   ovMat.uniforms.uDamage.value = dmgFx; ovMat.uniforms.uLow.value = low; ovMat.uniforms.uTime.value = clock; ovMat.uniforms.uEmp.value = empFx;
+  renderer.info.reset(); renderer.clear();
   renderer.render(scene, camera);
+  renderer.clearDepth();
+  renderer.render(gunScene, gunCam);
 }
 let last = 0, perfAcc = 0, perfN = 0;
 function loop(now) {
@@ -2010,7 +2374,7 @@ function init() {
       get state() { return state; }, mode, orient: (a, b, g) => onOrient({ alpha: a, beta: b, gamma: g }),
       advance(sec, step) { step = step || 1 / 30; let t = sec; while (t > 1e-6) { const d = Math.min(step, t); frame(d); t -= d; } render(); },
       start, beginGame, spawn: (type, x, y, z) => { const d = new Robot(type, new V3(x, floorY, z), { state: 'approach' }); return d.type; },
-      look: (yaw, pitch) => { look.yaw = yaw; look.pitch = pitch; }, fire: (on) => { firing = on; }, setHp: (v) => { hp = v; }, emp: () => { emp = 100; useEmp(); },
+      look: (yaw, pitch) => { look.yaw = yaw; look.pitch = pitch; }, tpl: () => Object.fromEntries(Object.entries(robotTpl.kits).map(([k, v]) => [k, v.scene.children.filter((o) => o.isSkinnedMesh).map((m) => m.material.name + ':' + m.geometry.attributes.position.count + 'v/' + (m.geometry.index.count / 3) + 't').join(' ')])), gunTris: () => gun.children.reduce((a, m) => a + (m.geometry ? m.geometry.index ? m.geometry.index.count / 3 : 0 : 0), 0), gunDbg: () => ({ gun, hipPos, hipQ, adsPos, gunCam, magMesh, flash }), pose: (type, x, z, clip, t) => { const d = new Robot(type, new V3(x, floorY, z), { show: true, state: 'show' }); d.home.set(x, floorY, z); d.waveT = 1e9; if (clip) { const a = d.play(clip, 0, true); a.time = t || 0; a.paused = true; d.onceEnd = 0; } return bots.length; }, clearBots: () => { for (const d of bots.slice()) d.remove(); }, ads: (on) => { adsOn = on; }, reload: () => { ammo = 1; startReload(); }, fire: (on) => { firing = on; }, setHp: (v) => { hp = v; }, emp: () => { emp = 100; useEmp(); },
       info: () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles, programs: renderer.info.programs.length, fov: camera.fov, bots: bots.length, fx: fx.n, smoke: smoke.n, score, hp, wave, kills, ammo }),
       bots: () => bots.map((d) => ({ type: d.type, st: d.state, hp: d.hp, p: d.p.toArray().map((v) => +v.toFixed(2)), head: d.headC.toArray().map((v) => +v.toFixed(2)), body: d.bodyC.toArray().map((v) => +v.toFixed(2)) })),
       shoot: () => { if (state === 'play') shoot(); }, explode: (x, y, z, s) => explode(new V3(x, y, z), s || 1), gameOver: () => { hp = 0; gameOver(); }, toTitle, finishScan
